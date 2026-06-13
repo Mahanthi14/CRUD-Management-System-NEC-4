@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>People Management</title>
+<link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+</head>
+<body>
+
+<h1>CRUD </h1>
+
+<a href="/add">Add Person</a>
+
+<table>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Age</th>
+<th>City</th>
+<th>Actions</th>
+</tr>
+
+{% for p in people %}
+<tr>
+<td>{{ p[0] }}</td>
+<td>{{ p[1] }}</td>
+<td>{{ p[2] }}</td>
+<td>{{ p[3] }}</td>
+
+<td>
+<a href="/edit/{{ p[0] }}">Edit</a>
+<a href="/delete/{{ p[0] }}">Delete</a>
+<a href="/predict/{{ p[2] }}">ML Result</a>
+</td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>
